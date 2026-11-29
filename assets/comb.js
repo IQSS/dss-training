@@ -54,6 +54,10 @@
     });
   });
 
+  document.querySelectorAll(".catalogue-shortcuts a").forEach(link => {
+    link.addEventListener("click", () => { document.querySelector(link.hash).open = true; });
+  });
+
   document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => {
     document.body.dataset.filter = b.dataset.filter;
     document.querySelectorAll(".chips button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
