@@ -11,6 +11,8 @@ description: "Materials from our workshops and guides: R, Python, Stata, AI agen
 
 <p class="lede">Materials from our workshops and guides: R, Python, Stata, AI agents, and research tools. Open to anyone, at your own pace.</p>
 
+<nav class="catalogue-shortcuts" aria-label="Browse lists"><a href="#workshop-list">Browse workshops</a><a href="#guide-list">Browse guides</a></nav>
+
 {{< include _includes/comb.qmd >}}
 :::
 :::
@@ -18,7 +20,7 @@ description: "Materials from our workshops and guides: R, Python, Stata, AI agen
 ::: {.band .light .foldband}
 ::: {.wrap}
 ```{=html}
-<details class="fold">
+<details class="fold" id="workshop-list">
 <summary><h2>Workshops</h2><span class="fold-note">The workshops as a list</span></summary>
 ```
 
@@ -35,7 +37,7 @@ description: "Materials from our workshops and guides: R, Python, Stata, AI agen
 ::: {.band .foldband}
 ::: {.wrap}
 ```{=html}
-<details class="fold">
+<details class="fold" id="guide-list">
 <summary><h2>Guides</h2><span class="fold-note">The guides as a list</span></summary>
 ```
 

@@ -58,14 +58,14 @@ function icon(name, size, stroke) {
 }
 const pts = (cx, cy, r) => Array.from({ length: 6 }, (_, k) => { const a = Math.PI / 180 * (60 * k - 30); return f1(cx + r * Math.cos(a)) + "," + f1(cy + r * Math.sin(a)); }).join(" ");
 function hex({ cx, cy, fill, stroke, ink, label, iconName, big = false, key, langs, kinds, title, href }) {
-  const r = R * 0.95, lines = label.split("|"), fs = R * (big ? 0.19 : lines.length > 2 ? 0.15 : 0.165), isz = R * (big ? 0.66 : 0.6);
-  const y0 = cy + R * (lines.length === 1 ? 0.3 : lines.length === 2 ? 0.2 : 0.14) + fs;
+  const r = R * 0.95, lines = label.split("|"), fs = R * (big ? 0.21 : lines.length > 2 ? 0.177 : 0.195), isz = R * (big ? 0.66 : 0.6);
+  const y0 = cy + R * (lines.length === 1 ? 0.25 : lines.length === 2 ? 0.005 : -0.065) + fs;
   // A real <a>, so the browser gives it cmd-click, middle-click, open-in-new-tab and the URL on hover.
   // target=_blank because this page is an index and stays put, like every other link to materials here.
   return `<a class="hex" href="${esc(href)}" target="_blank" rel="noopener" data-key="${key}" data-lang="${langs}" data-kind="${kinds}" tabindex="0" aria-label="${esc(title)}">` +
     `<polygon points="${pts(cx, cy, r)}" fill="${fill}" stroke="${stroke}" stroke-width="${f1(R * 0.04)}" stroke-linejoin="round"/>` +
-    `<g transform="translate(${f1(cx - isz / 2)} ${f1(cy - R * 0.64)})">${icon(iconName, isz, ink)}</g>` +
-    `<text x="${f1(cx)}" y="${f1(y0)}" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="${big ? 600 : 500}" font-size="${f1(fs)}" fill="${ink}">` +
+    `<g transform="translate(${f1(cx - isz / 2)} ${f1(cy - R * 0.68)})">${icon(iconName, isz, ink)}</g>` +
+    `<text x="${f1(cx)}" y="${f1(y0)}" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="${big ? 600 : 500}" font-size="${f1(fs)}" fill="${ink}">` +
     lines.map((l, i) => `<tspan x="${f1(cx)}" dy="${i ? f1(fs * 1.18) : 0}">${esc(l)}</tspan>`).join("") + `</text>` +
     `</a>`;
 }
@@ -76,7 +76,7 @@ function comb() {
     const cx = W / 2 + ci * W + (ri % 2 ? W / 2 : 0), cy = R + ri * 1.5 * R;
     if (slot === "hub") {
       const h = cat.comb.hub;
-      return out.push(hex({ cx, cy, fill: "#fff", stroke: CHARCOAL, ink: CHARCOAL, label: h.hex, iconName: h.icon, big: true, key: "hub", langs: Object.keys(LANG).join(" "), kinds: Object.keys(cat.kinds).join(" "), title: h.title, href: cat.urls.request }));
+      return out.push(hex({ cx, cy, fill: h.color, stroke: CHARCOAL, ink: CHARCOAL, label: h.hex, iconName: h.icon, big: true, key: "hub", langs: Object.keys(LANG).join(" "), kinds: Object.keys(cat.kinds).join(" "), title: h.title, href: cat.urls.request }));
     }
     const it = items[slot], col = it.color || LANG[it.lang].color;
     out.push(hex({ cx, cy, fill: col, stroke: darken(col), ink: "#fff", label: it.hex, iconName: it.icon, key: it.id, langs: it.lang, kinds: it.kind, title: it.title, href: it.links[0].url }));
@@ -94,7 +94,7 @@ const chips = `<div class="chips" role="group" aria-label="Show only"><span clas
   Object.entries(cat.kinds).map(([k, v]) => chip("kind:" + k, v + "s")).join("") + `</div>`;
 const data = { languages: Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, v.name])), kinds: cat.kinds, items, hub: cat.comb.hub };
 const combPart = chips +
-  `<div class="stage"><div class="graphic">${comb()}</div><div class="hexcard" id="card" aria-live="polite"><p class="eyebrow">How this works</p><h4><span class="arrow">${icon("arrow-left", 22, "#1e1e1e")}</span><span class="p-fine">Point at a hexagon</span><span class="p-coarse">Tap a hexagon</span></h4><p>Each one links to training materials. <span class="p-fine">Point at one to see what it is, and click to open it in a new tab.</span><span class="p-coarse">Tap one to see what it is, then tap again to open it in a new tab.</span> Use the buttons above the grid to filter by topic or format. The center hexagon is for groups who would like a workshop of their own, when live workshops return in 2027.</p></div></div>` +
+  `<div class="stage"><div class="graphic">${comb()}</div><div class="hexcard" id="card" aria-live="polite"><p class="eyebrow">How this works</p><h4><span class="arrow">${icon("arrow-left", 22, "#1e1e1e")}</span><span class="p-fine">Point at a hexagon</span><span class="p-coarse">Tap a hexagon</span></h4><p>Each one links to training materials. <span class="p-fine">Point at one to see what it is, and click to open it in a new tab.</span><span class="p-coarse">Tap one to see what it is, then tap again to open it in a new tab.</span> The center hexagon is for groups who would like a workshop of their own, when trainings return in 2027.</p></div></div>` +
   `<script type="application/json" id="dss-catalogue">${JSON.stringify(data).replace(/</g, "\\u003c")}</script><script src="assets/comb.js" defer></script>`;
 
 const SHORT = { "Open the notes": "Notes", "Download the materials (zip)": "Materials (zip)", "Code on GitHub": "Code", "Data on Dataverse": "Data" };

@@ -279,9 +279,10 @@ items:
       - { text: Open the guide, url: https://iqss.github.io/dss-webscrape/ }
 
 # The honeycomb: rows of seven, staggered. A slot is an item id or `hub`. Color follows the
-# item's language unless overridden for that item; the hub is white.
+# item's language unless overridden for that item.
 comb:
   hub:
+    color: "#E9E1D1"
     hex: Workshops|for groups
     icon: presentation
     eyebrow: Returning in 2027

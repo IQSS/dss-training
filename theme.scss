@@ -2,7 +2,8 @@
 // The tokens (fonts, the IQSS blue and orange, greys, dark counterparts) come from the dss-theme extension,
 // layered before this file in _quarto.yml (dss.scss, and dss-dark.scss for the dark theme). This file adds
 // only what the index needs beyond them. `!default`, so theme-dark.scss can override.
-$dss-band: #3c72b4 !default;     // the blue band; kept deep in dark mode so its white text holds
+$dss-band: #345f96 !default;
+$dss-band-ink: #e9e1d1 !default;
 $dss-chip: #eef1f5 !default;     // the filter chips
 $dss-btn-ink: #fff !default;     // text on the orange button
 
@@ -16,7 +17,7 @@ body { font-size: 14.5px; line-height: 1.55; }
 // Quarto stamps its page-columns grid on the first block after the title; these are plain flow.
 .band.page-columns, .wrap.page-columns, .graphic.page-columns, .hexcard.page-columns { display: block; }
 .chips.page-columns { display: flex; }
-.stage.page-columns { grid-template-columns: minmax(0, 1fr) 300px; }
+.stage.page-columns { grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 340px); }
 .stage { grid-auto-columns: 0; }
 .stage > .graphic { grid-column: 1 !important; }
 .stage > .hexcard { grid-column: 2 !important; }
@@ -25,55 +26,56 @@ main.content { padding: 0; margin: 0; max-width: none; }
 #title-block-header { display: none; }
 .band { padding: 48px 0 52px; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); }
 .band.light { background: $dss-light; }
-.band.blue { background: $dss-band; color: #fff; h2, p { color: #fff; } }
+.band.blue { background: $dss-band; color: $dss-band-ink; h2, p { color: inherit; } }
 // The content column is the IQSS page's: 1312 px (1368 with this padding). The navbar and footer sit on the same column.
 .wrap { max-width: 1368px; margin: 0 auto; padding: 0 28px; }
 .navbar .navbar-container, .nav-footer { max-width: 1368px; margin-left: auto; margin-right: auto; padding-left: 28px; padding-right: 28px; }
 
 h1 { font-size: 40px; line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
-h2 { font-size: 28px; line-height: 1.25; margin: 0 0 10px; padding-bottom: 0; border-bottom: 0; text-wrap: balance; }
+h2 { font-size: 30px; line-height: 1.25; margin: 0 0 10px; padding-bottom: 0; border-bottom: 0; text-wrap: balance; }
 p { margin: 0 0 10px; }
-.lede { max-width: 72ch; font-size: 16px; }
+.lede { max-width: 72ch; font-size: 22px; }
 .intro { max-width: 72ch; margin-bottom: 22px; }
-.sub { font: 600 12.5px Montserrat, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: $dss-muted; margin: 26px 0 12px; padding-top: 12px; border-top: 1px solid $dss-rule; }
+.sub { font: 600 15px $font-family-sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: $dss-muted; margin: 26px 0 12px; padding-top: 12px; border-top: 1px solid $dss-rule; }
 
 // Chips, the comb, the card.
 .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 18px; }
-.chips .lbl { font-weight: 500; font-size: 12.5px; color: $dss-muted; margin-right: 4px; }
-.chips button { font: 500 12.5px Montserrat, sans-serif; padding: 5px 12px; border-radius: 999px; background: $dss-chip; color: $body-color; border: 1px solid transparent; cursor: pointer; }
+.chips .lbl { font: 500 15px $font-family-sans-serif; color: $dss-muted; margin-right: 4px; }
+.chips button { font: 500 15px $font-family-sans-serif; padding: 5px 12px; border-radius: 999px; background: $dss-chip; color: $body-color; border: 1px solid transparent; cursor: pointer; }
 .chips button:hover { border-color: $dss-blue; }
 .chips button[aria-pressed="true"] { background: $dss-blue; color: #fff; }
 .chips button:focus-visible { outline: 2px solid $dss-orange; outline-offset: 2px; }
-.stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 26px; align-items: start; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 340px); gap: 26px; align-items: start; }
 .graphic { min-width: 0; }
 .graphic svg { display: block; width: 100%; height: auto; }
+.hex > text, .hex tspan { font-family: $font-family-sans-serif; }
 .hex { cursor: pointer; outline: none; text-decoration: none; }
 .hex:focus, .hex:focus-visible { outline: none; } // the browser's focus rectangle; keyboard focus shows on the polygon instead
 .hex:hover > polygon, .hex.on > polygon, .hex:focus-visible > polygon { stroke: $body-color; stroke-width: 7; }
-.hexcard { background: $dss-light; border-radius: 4px; padding: 18px 20px 20px; min-height: 260px; }
+.hexcard { background: $dss-light; border-radius: 4px; padding: 18px 20px 20px; min-height: 330px; }
 .hexcard .arrow { display: inline-block; vertical-align: -3px; margin-right: 8px; }
 .hexcard .arrow svg { display: block; }
-.hexcard .eyebrow, .eyebrow { font: 600 11.5px Montserrat, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: $dss-muted; margin-bottom: 6px; }
-.hexcard h4 { font-family: Questrial, sans-serif; font-weight: 400; font-size: 21px; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
-.hexcard p { font-size: 13.5px; }
-.hexcard .when { color: $dss-muted; margin-top: -2px; }
+.hexcard .eyebrow, .eyebrow { font: 600 15px $font-family-sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: $dss-muted; margin-bottom: 6px; }
+.hexcard h4 { font-family: $font-family-sans-serif; font-weight: 600; font-size: 24px; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+.hexcard p { font-size: 20px; }
+.hexcard .when { font: 400 15px/1.45 $font-family-sans-serif; color: $dss-muted; margin-top: -2px; }
 // The card names the gesture, and the gesture differs by device: a pointer hovers, a touch screen taps twice.
 // Done in CSS rather than JS so the right wording is there in the first paint.
 .p-coarse { display: none; }
 @media (hover: none) { .p-fine { display: none; } .p-coarse { display: inline; } }
-.dss-btn { display: inline-block; background: $dss-orange; color: $dss-btn-ink; font: 500 12.5px Montserrat, sans-serif; padding: 8px 14px; border-radius: 3px; text-decoration: none; border: 1px solid $dss-orange; }
+.dss-btn { display: inline-block; background: $dss-orange; color: $dss-btn-ink; font: 500 15px $font-family-sans-serif; padding: 8px 14px; border-radius: 3px; text-decoration: none; border: 1px solid $dss-orange; }
 .dss-btn:hover { background: darken($dss-orange, 6%); color: $dss-btn-ink; }
 .dss-btn.ghost { background: transparent; color: $dss-orange; }
 .dss-btn.ghost:hover { background: rgba($dss-orange, 0.08); color: $dss-orange; }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-.btns .dss-btn { padding: 11px 22px; font-size: 13.5px; }
-.band.blue .dss-btn { background: transparent; border-color: #fff; color: #fff; &:hover { background: rgba(#fff, 0.12); } }
+.btns .dss-btn { padding: 11px 22px; }
+.band.blue .dss-btn { background: transparent; border-color: currentColor; color: $dss-band-ink; &:hover { background: rgba(#000, 0.12); } }
 
 // The catalogue bands fold: a native details element, closed by default, its heading as the summary line.
 details.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 details.fold > summary::-webkit-details-marker { display: none; }
 details.fold > summary h2 { margin: 0; }
-details.fold > summary .fold-note { color: $dss-muted; font-size: 13.5px; }
+details.fold > summary .fold-note { color: $dss-muted; font: 400 15px $font-family-sans-serif; }
 details.fold > summary::after { content: ""; width: 11px; height: 11px; margin-left: auto; align-self: center; border-right: 2px solid $dss-muted; border-bottom: 2px solid $dss-muted; transform: rotate(45deg) translate(-2px, -2px); }
 details.fold[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
 details.fold > summary:hover h2 { text-decoration: underline; text-decoration-color: $dss-blue; text-underline-offset: 5px; }
@@ -86,13 +88,13 @@ details.fold[open] { padding-bottom: 22px; }
 // The catalogue rows.
 .rows2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 40px; }
 .item { margin: 0; }
-.item h4 { font-family: Montserrat, sans-serif; font-weight: 500; font-size: 16px; line-height: 1.35; margin: 0 0 4px; }
+.item h4 { font-family: $font-family-sans-serif; font-weight: 600; font-size: 20px; line-height: 1.35; margin: 0 0 4px; }
 .item h4 a { color: $body-color; text-decoration: none; &:hover { text-decoration: underline; text-decoration-color: $dss-blue; text-underline-offset: 3px; } }
-.item .meta { font-size: 12.5px; color: $dss-muted; margin: 0 0 6px; display: flex; align-items: center; gap: 7px; }
+.item .meta { font: 400 15px/1.45 $font-family-sans-serif; color: $dss-muted; margin: 0 0 6px; display: flex; align-items: center; gap: 7px; }
 .item .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.item p { font-size: 13.5px; margin-bottom: 6px; }
+.item p { font-size: 18px; margin-bottom: 6px; }
 .item .rowlinks { display: flex; gap: 16px; margin: 0; }
-.item .rowlinks a { font-weight: 500; font-size: 13px; color: $dss-orange; text-decoration: none; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.item .rowlinks a { font: 500 15px $font-family-sans-serif; color: $dss-orange; text-decoration: none; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
 
 // The chips fade the comb and hide the rows that do not match: one topic or kind at a time.
 @each $l in r, python, stata, ai, tools {
@@ -108,9 +110,9 @@ details.fold[open] { padding-bottom: 22px; }
 
 // Elsewhere at Harvard.
 .elsewhere { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 40px; }
-.elsewhere li { display: flex; flex-direction: column; font-size: 13.5px; line-height: 1.45; }
+.elsewhere li { display: flex; flex-direction: column; font-size: 18px; line-height: 1.45; }
 .elsewhere a { font-weight: 500; color: $body-color; text-decoration: underline; text-decoration-color: $dss-blue; text-underline-offset: 3px; }
-.elsewhere span { color: $dss-muted; font-size: 12.5px; }
+.elsewhere span { color: $dss-muted; font-size: 18px; }
 
 // Footer.
 .nav-footer { border-top: 1px solid $dss-rule; padding: 22px 0 36px; font-size: 12.5px; }
@@ -122,11 +124,18 @@ footer.footer .nav-footer { align-items: center; }
 .nav-footer .footer-logo { height: 44px; width: auto; display: block; }
 footer.footer .nav-footer { padding-left: 28px; padding-right: 28px; } // Quarto's own 12.5 px would win at lower specificity
 
-@media (max-width: 900px) { .stage, .stage.page-columns { grid-template-columns: 1fr; } .stage > .hexcard { grid-column: 1 !important; } .hexcard .arrow { transform: rotate(90deg); } }
+@media (max-width: 900px) { .stage, .stage.page-columns { grid-template-columns: 1fr; } .stage > .hexcard { grid-column: 1 !important; } .hexcard { min-height: 260px; } .hexcard .arrow { transform: rotate(90deg); } }
+.catalogue-shortcuts { display: none; }
 @media (max-width: 760px) {
+  .catalogue-shortcuts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0; font: 600 15px/1.5 $font-family-sans-serif; }
   .rows2, .elsewhere { grid-template-columns: 1fr; }
   h1 { font-size: 32px; }
   .nav-footer .nav-footer-left > p { flex-wrap: wrap; white-space: normal; }
+}
+
+@media (max-width: 599.98px) {
+  .lede { font-size: 19px; }
+  .hexcard p:not(.eyebrow, .when) { font-size: 18px; }
 }
 
 // Light/dark variants of the footer logo, marked like Quarto marks the navbar logo.
