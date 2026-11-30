@@ -41,9 +41,9 @@ p { margin: 0 0 10px; }
 // Chips, the comb, the card.
 .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 18px; }
 .chips .lbl { font: 500 15px $font-family-sans-serif; color: $dss-muted; margin-right: 4px; }
-.chips button { font: 500 15px $font-family-sans-serif; padding: 5px 12px; border-radius: 999px; background: $dss-chip; color: $body-color; border: 1px solid transparent; cursor: pointer; }
+.chips button { font: 500 15px $font-family-sans-serif; padding: 5px 12px; border-radius: 999px; background: $dss-chip; color: var(--dss-reading-color); border: 1px solid transparent; cursor: pointer; }
 .chips button:hover { border-color: $dss-blue; }
-.chips button[aria-pressed="true"] { background: $dss-blue; color: #fff; }
+.chips button[aria-pressed="true"] { background: $dss-blue; color: $body-bg; }
 .chips button:focus-visible { outline: 2px solid $dss-orange; outline-offset: 2px; }
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 340px); gap: 26px; align-items: start; }
 .graphic { min-width: 0; }
@@ -89,12 +89,12 @@ details.fold[open] { padding-bottom: 22px; }
 .rows2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 40px; }
 .item { margin: 0; }
 .item h4 { font-family: $font-family-sans-serif; font-weight: 600; font-size: 20px; line-height: 1.35; margin: 0 0 4px; }
-.item h4 a { color: $body-color; text-decoration: none; &:hover { text-decoration: underline; text-decoration-color: $dss-blue; text-underline-offset: 3px; } }
+.item h4 a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; text-decoration-color: $dss-blue; text-underline-offset: 3px; } }
 .item .meta { font: 400 15px/1.45 $font-family-sans-serif; color: $dss-muted; margin: 0 0 6px; display: flex; align-items: center; gap: 7px; }
 .item .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .item p { font-size: 18px; margin-bottom: 6px; }
 .item .rowlinks { display: flex; gap: 16px; margin: 0; }
-.item .rowlinks a { font: 500 15px $font-family-sans-serif; color: $dss-orange; text-decoration: none; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.item .rowlinks a { font: 500 15px $font-family-sans-serif; color: $link-color; text-decoration: none; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
 
 // The chips fade the comb and hide the rows that do not match: one topic or kind at a time.
 @each $l in r, python, stata, ai, tools {
@@ -111,8 +111,8 @@ details.fold[open] { padding-bottom: 22px; }
 // Elsewhere at Harvard.
 .elsewhere { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 40px; }
 .elsewhere li { display: flex; flex-direction: column; font-size: 18px; line-height: 1.45; }
-.elsewhere a { font-weight: 500; color: $body-color; text-decoration: underline; text-decoration-color: $dss-blue; text-underline-offset: 3px; }
-.elsewhere span { color: $dss-muted; font-size: 18px; }
+.elsewhere a { font-weight: 500; color: $link-color; text-decoration: underline; text-decoration-color: $dss-blue; text-underline-offset: 3px; }
+.elsewhere span { font-size: 18px; }
 
 // Footer.
 .nav-footer { border-top: 1px solid $dss-rule; padding: 22px 0 36px; font-size: 12.5px; }
