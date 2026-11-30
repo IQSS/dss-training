@@ -168,7 +168,7 @@ items:
     links:
       - { text: Open the guide, url: https://iqss.github.io/dss-agentic-toolkit/ }
   - id: agent-skills
-    title: DSS Agent Skills
+    title: AI Agent Skills
     hex: AI agent|skills
     icon: puzzle
     lang: ai
