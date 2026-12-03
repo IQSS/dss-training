@@ -138,3 +138,16 @@ footer.footer .nav-footer { padding-left: 28px; padding-right: 28px; } // Quarto
 
 // Light/dark variants of the footer logo, marked like Quarto marks the navbar logo.
 body.quarto-dark .light-content, body.quarto-light .dark-content { display: none !important; }
+// Read the selected contrast against the color of each catalogue band.
+@if dss-luminance($body-bg) > .5 {
+  body.quarto-light #quarto-document-content {
+    :is(.band.light, .hexcard) {
+      --dss-reading-color: #{dss-light-ink(#373028, $dss-light, $dss-light-body-contrast)};
+      --dss-heading-color: #{dss-light-ink(#3f3933, $dss-light, .9 * $dss-light-body-contrast)};
+      --dss-light-link: #{dss-light-ink(#345f96, $dss-light, .5 * $dss-light-body-contrast)};
+      --dss-light-link-hover: #{dss-light-ink(#345f96, $dss-light, 2 * $dss-light-body-contrast / 3)};
+      color: var(--dss-reading-color);
+    }
+    .band.blue h2 { color: inherit; }
+  }
+}
