@@ -151,3 +151,16 @@ body.quarto-dark .light-content, body.quarto-light .dark-content { display: none
     .band.blue h2 { color: inherit; }
   }
 }
+
+@if dss-luminance($body-bg) < .5 {
+  body.quarto-dark #quarto-document-content {
+    :is(.band.light, .hexcard) {
+      --dss-reading-color: #{dss-dark-ink(#d0ceca, $dss-light, $dss-dark-body-contrast)};
+      --dss-heading-color: #{dss-dark-ink(#dee1e4, $dss-light, 1.2 * $dss-dark-body-contrast)};
+      --dss-dark-link: #{dss-dark-ink(#879eb7, $dss-light, .7 * $dss-dark-body-contrast)};
+      --dss-dark-link-hover: #{dss-dark-ink(#879eb7, $dss-light, .8 * $dss-dark-body-contrast)};
+      color: var(--dss-reading-color);
+    }
+    .band.blue h2 { color: inherit; }
+  }
+}
