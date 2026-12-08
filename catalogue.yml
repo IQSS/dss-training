@@ -99,7 +99,7 @@ items:
     lang: r
     kind: workshop
     year: 2026
-    blurb: Use multilevel models to compare children’s growth rates and ask whether people feel less close to their partners on days with conflict. Includes worked examples in R and Stata.
+    blurb: Use frequent measurements to study how people change over time, how patterns of change differ across people, and how a person’s outcome varies across situations. Explore these questions with multilevel models in R and Stata.
     links:
       - { text: Open the workshop, url: https://iqss.github.io/dss-intensive-longitudinal-data/ }
   - id: stata-intro

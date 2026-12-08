@@ -1,6 +1,4 @@
-// comb.js — the card beside the honeycomb, and the language chips. Reads the JSON that src/render.mjs wrote
-// into the page (#dss-catalogue). Without JavaScript the page still works, and better than it used to: every
-// hexagon is a real link to its material, and every item is listed with its links beneath the comb.
+// Switch the honeycomb readout and apply the catalogue filters.
 (() => {
   // Quarto's navigation treats every link.href as a string. SVG links expose
   // SVGAnimatedString instead; bridge only our links while retaining native
@@ -14,26 +12,18 @@
       });
     }
   });
-  const el = document.getElementById("dss-catalogue");
-  if (!el) return;
-  const D = JSON.parse(el.textContent);
   const card = document.getElementById("card");
-  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const kindLang = it => [D.kinds[it.kind], it.lang !== "tools" ? D.languages[it.lang] : null].filter(Boolean).join(" · ");
-  // The card describes; it carries no links of its own. The hexagon is the link, and every material is listed
-  // again with all of its links in the catalogue below the comb.
-  const itemCard = it => `<p class="eyebrow">${esc(kindLang(it))}</p><h4>${esc(it.title)}</h4><p>${esc(it.blurb)}</p><p class="when">Last updated ${it.year}</p>`;
+  if (!card) return;
+  let visibleReadout = card.querySelector(".readout:not([inert])");
 
-  function show(key) {
-    document.querySelectorAll(".hex.on").forEach(e => e.classList.remove("on"));
-    const h = document.querySelector(`.hex[data-key="${key}"]`);
-    if (h) h.classList.add("on");
-    if (key === "hub") {
-      const b = D.hub;
-      card.innerHTML = `<p class="eyebrow">${esc(b.eyebrow)}</p><h4>${esc(b.title)}</h4><p>${esc(b.text)}</p>`;
-    } else if (D.items[key]) {
-      card.innerHTML = itemCard(D.items[key]);
-    }
+  function show(hex) {
+    const readout = card.querySelector(`[data-readout="${hex.dataset.key}"]`);
+    if (!readout || readout === visibleReadout) return;
+    document.querySelector(".hex.on")?.classList.remove("on");
+    hex.classList.add("on");
+    visibleReadout.inert = true;
+    readout.inert = false;
+    visibleReadout = readout;
   }
 
   // Pointing at a hexagon previews it; clicking opens it, which the browser does by itself because the hexagon
@@ -47,10 +37,10 @@
   let pinned = null;
   document.querySelectorAll(".hex[data-key]").forEach(h => {
     const key = h.dataset.key;
-    if (!coarse) h.addEventListener("mouseenter", () => show(key));
-    h.addEventListener("focus", () => show(key));
+    if (!coarse) h.addEventListener("mouseenter", () => show(h));
+    h.addEventListener("focus", () => show(h));
     h.addEventListener("click", e => {
-      if (coarse && pinned !== key) { e.preventDefault(); show(key); pinned = key; }
+      if (coarse && pinned !== key) { e.preventDefault(); show(h); pinned = key; }
     });
   });
 

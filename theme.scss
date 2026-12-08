@@ -15,7 +15,7 @@ body { font-size: 14.5px; line-height: 1.55; }
 
 // The content column is the whole width; bands break out to the viewport edge, their content sits in .wrap.
 // Quarto stamps its page-columns grid on the first block after the title; these are plain flow.
-.band.page-columns, .wrap.page-columns, .graphic.page-columns, .hexcard.page-columns { display: block; }
+.band.page-columns, .wrap.page-columns, .graphic.page-columns { display: block; }
 .chips.page-columns { display: flex; }
 .stage.page-columns { grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 340px); }
 .stage { grid-auto-columns: 0; }
@@ -52,6 +52,10 @@ p { margin: 0 0 10px; }
 .hex { cursor: pointer; outline: none; text-decoration: none; }
 .hex:focus, .hex:focus-visible { outline: none; } // the browser's focus rectangle; keyboard focus shows on the polygon instead
 .hex:hover > polygon, .hex.on > polygon, .hex:focus-visible > polygon { stroke: $body-color; stroke-width: 7; }
+.hexcard, .hexcard.page-columns { display: grid; grid-template-columns: minmax(0, 1fr); }
+// Each readout occupies the same cell, so the tallest sets its height at this width.
+.hexcard > .readout { grid-area: 1 / 1; min-width: 0; }
+.hexcard > .readout[inert] { visibility: hidden; }
 .hexcard { background: $dss-light; border-radius: 4px; padding: 18px 20px 20px; min-height: 330px; }
 .hexcard .arrow { display: inline-block; vertical-align: -3px; margin-right: 8px; }
 .hexcard .arrow svg { display: block; }
