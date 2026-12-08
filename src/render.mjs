@@ -1,6 +1,6 @@
 // render.mjs — builds the page's generated parts from catalogue.yml. Quarto runs it before every render
 // (project.pre-render in _quarto.yml); `node src/render.mjs` runs it alone. Writes into _includes/ (gitignored):
-// comb.qmd (the language chips, the honeycomb, the card beside it, and the JSON the card script reads),
+// comb.qmd (the language chips, the honeycomb, the card beside it),
 // workshops.qmd and guides.qmd (the catalogue rows), elsewhere.qmd (the link lists). Icons are Lucide, read from
 // lucide-static in node_modules; the hex labels are live Montserrat text in the SVG. Fails loudly on a catalogue
 // error: an unknown id, an item with no hex, an item missing from the catalogue lists.
@@ -92,10 +92,16 @@ const chip = (v, l, on = false) => `<button type="button" data-filter="${v}" ari
 const chips = `<div class="chips" role="group" aria-label="Show only"><span class="lbl">Show</span>` + chip("all", "All", true) +
   Object.entries(LANG).map(([k, v]) => chip("lang:" + k, v.name)).join("") + `<span class="sep" aria-hidden="true"></span>` +
   Object.entries(cat.kinds).map(([k, v]) => chip("kind:" + k, v + "s")).join("") + `</div>`;
-const data = { languages: Object.fromEntries(Object.entries(LANG).map(([k, v]) => [k, v.name])), kinds: cat.kinds, items, hub: cat.comb.hub };
+const introReadout = `<div class="readout"><p class="eyebrow">How this works</p><h4><span class="arrow">${icon("arrow-left", 22, "#1e1e1e")}</span><span class="p-fine">Point at a hexagon</span><span class="p-coarse">Tap a hexagon</span></h4><p>Each one links to training materials. <span class="p-fine">Point at one to see what it is, and click to open it in a new tab.</span><span class="p-coarse">Tap one to see what it is, then tap again to open it in a new tab.</span> The center hexagon is for groups who would like a workshop of their own, when trainings return in 2027.</p></div>`;
+const hub = cat.comb.hub;
+const hubReadout = `<div class="readout" data-readout="hub" inert><p class="eyebrow">${esc(hub.eyebrow)}</p><h4>${esc(hub.title)}</h4><p>${esc(hub.text)}</p></div>`;
+const itemReadouts = cat.items.map(it => {
+  const label = [cat.kinds[it.kind], it.lang !== "tools" && LANG[it.lang].name].filter(Boolean).join(" · ");
+  return `<div class="readout" data-readout="${esc(it.id)}" inert><p class="eyebrow">${esc(label)}</p><h4>${esc(it.title)}</h4><p>${esc(it.blurb)}</p><p class="when">Last updated ${it.year}</p></div>`;
+});
 const combPart = chips +
-  `<div class="stage"><div class="graphic">${comb()}</div><div class="hexcard" id="card" aria-live="polite"><p class="eyebrow">How this works</p><h4><span class="arrow">${icon("arrow-left", 22, "#1e1e1e")}</span><span class="p-fine">Point at a hexagon</span><span class="p-coarse">Tap a hexagon</span></h4><p>Each one links to training materials. <span class="p-fine">Point at one to see what it is, and click to open it in a new tab.</span><span class="p-coarse">Tap one to see what it is, then tap again to open it in a new tab.</span> The center hexagon is for groups who would like a workshop of their own, when trainings return in 2027.</p></div></div>` +
-  `<script type="application/json" id="dss-catalogue">${JSON.stringify(data).replace(/</g, "\\u003c")}</script><script src="assets/comb.js" defer></script>`;
+  `<div class="stage"><div class="graphic">${comb()}</div><div class="hexcard" id="card" aria-live="polite" aria-atomic="true">${introReadout}${hubReadout}${itemReadouts.join("")}</div></div>` +
+  `<script src="assets/comb.js" defer></script>`;
 
 const SHORT = { "Open the notes": "Notes", "Download the materials (zip)": "Materials (zip)", "Code on GitHub": "Code", "Data on Dataverse": "Data" };
 const row = (it, showLang) => `<article class="item" data-lang="${it.lang}" data-kind="${it.kind}">
