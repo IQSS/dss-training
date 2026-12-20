@@ -1,6 +1,6 @@
 # DSS training materials
 
-The training index of [IQSS Data Science Services](https://www.iq.harvard.edu/data-science-services): every workshop and beginner's guide we have published, on one page, at **https://iqss.github.io/dss-training/**.
+The training index of [IQSS Data Science Services](https://www.iq.harvard.edu/research-resources/data-science-services/): every workshop and beginner's guide we have published, on one page, at **https://iqss.github.io/dss-training/**.
 
 The page is built from one file, `catalogue.yml`. Each entry is a workshop or guide with its title, language, year, a one-sentence description, and links; the build draws the honeycomb, the card beside it, and the catalogue beneath from those entries.
 

@@ -20,9 +20,9 @@ kinds:
   guide: Guide
 
 urls:
-  landing: https://www.iq.harvard.edu/data-science-services
-  request: https://www.iq.harvard.edu/data-science-services/contact-us
-  events: https://www.iq.harvard.edu/events
+  landing: https://www.iq.harvard.edu/research-resources/data-science-services/
+  request: https://www.iq.harvard.edu/services/data-science/data_science_services_contact_us/
+  events: https://www.iq.harvard.edu/events/
 
 items:
   # ---- workshops: github.com/IQSS/dss-workshops (rebuilt 2026; the 2021 repository is dss-workshops-2021), notes at iqss.github.io/dss-workshops ----
